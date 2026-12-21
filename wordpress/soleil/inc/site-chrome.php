@@ -115,9 +115,9 @@ function soleil_render_site_footer() {
 		. '<div><p class="h2">' . esc_html( soleil_setting( 'footer_slogan' ) ) . '</p>'
 		. '<div class="actions"><a class="btn btn--sunset" href="' . esc_url( soleil_setting( 'booking' ) ) . '"' . soleil_blank() . '>Afspraak maken' . soleil_icon( 'arrow-up-right' ) . '</a></div>'
 		. '<p style="margin-top:28px;max-width:44ch">' . esc_html( soleil_setting( 'footer_note' ) ) . '</p></div>'
-		. '<div><h4>Openingsuren</h4>' . soleil_week() . '</div>'
-		. '<div><h4>Behandelingen</h4><ul role="list">' . $treatments . '</ul></div>'
-		. '<div><h4>Contact</h4>'
+		. '<div><h3 class="ft-title">Openingsuren</h3>' . soleil_week() . '</div>'
+		. '<div><h3 class="ft-title">Behandelingen</h3><ul role="list">' . $treatments . '</ul></div>'
+		. '<div><h3 class="ft-title">Contact</h3>'
 		. '<p>' . esc_html( soleil_setting( 'street' ) ) . '<br>' . esc_html( soleil_setting( 'city' ) ) . '</p>'
 		. '<p style="margin-top:12px">' . $tel . '<br>' . $mail . '</p>'
 		. '<p style="margin-top:12px"><a href="' . esc_url( soleil_setting( 'webshop' ) ) . '"' . soleil_blank() . '>Webshop: producten en cadeaubonnen</a><br>'
@@ -126,6 +126,7 @@ function soleil_render_site_footer() {
 		. '</div></div>'
 		. '<div class="wrap ft-base"><span>© ' . esc_html( wp_date( 'Y' ) ) . ' Instituut Soleil, btw ' . esc_html( soleil_setting( 'vat' ) ) . '</span>'
 		. '<span><a href="' . esc_url( home_url( '/nieuw/' ) ) . '">Nieuw</a>, <a href="' . esc_url( soleil_tips_url() ) . '">' . esc_html( soleil_tips_title() ) . '</a>, <a href="' . esc_url( soleil_site_url( soleil_setting( 'privacy' ) ) ) . '">Privacybeleid</a></span>'
+		. '<span>Site by <a href="https://wizarts.be/"' . soleil_blank() . '>Wizarts</a></span>'
 		. '</div></footer>';
 }
 
@@ -180,6 +181,9 @@ function soleil_page_description() {
 	}
 	if ( 'post' === $post->post_type ) {
 		return mb_substr( get_the_excerpt( $post ), 0, 155 );
+	}
+	if ( '' === trim( $post->post_excerpt ) && 'product' === $post->post_type ) {
+		return soleil_page_title() . ' bij Instituut Soleil in Beervelde. Ontdek het product in het instituut of in de webshop.';
 	}
 	return $post->post_excerpt;
 }
@@ -236,6 +240,10 @@ add_action( 'wp_head', function () {
 	if ( ! has_site_icon() ) {
 		echo '<link rel="icon" href="' . esc_url( soleil_asset( 'favicon.png' ) ) . '" type="image/png" sizes="512x512">' . "\n";
 		echo '<link rel="apple-touch-icon" href="' . esc_url( soleil_asset( 'favicon.png' ) ) . '">' . "\n";
+	}
+	$url = is_home() ? get_permalink( (int) get_option( 'page_for_posts' ) ) : wp_get_canonical_url();
+	if ( $url && ! is_404() ) {
+		echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 	}
 	echo '<meta property="og:type" content="website">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
