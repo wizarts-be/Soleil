@@ -352,15 +352,16 @@ em { font-style: italic; font-weight: 400; }
 .ft { margin-top: var(--section); background: var(--sand); color: var(--ink); }
 .ft-top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: clamp(56px, 7vw, 96px) 48px; }
 .ft-top .h2 { max-width: 13ch; margin-bottom: 28px; }
-.ft h4 { font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tan-ink); margin-bottom: 16px; }
+.ft .ft-title { font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tan-ink); margin-bottom: 16px; }
 .ft ul { display: grid; gap: 8px; }
 .ft p, .ft li { font-size: var(--fs-small); color: var(--moss); }
 .ft a:hover { color: var(--ink); }
+.ft-top p a, .ft-top li a { display: inline-block; padding-block: 4px; } /* aanraakvlak minstens 24px hoog */
 .ft .week { font-size: var(--fs-small); color: var(--moss); }
 .ft .week div { display: grid; grid-template-columns: 6.5em 1fr; }
 .ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px 32px; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--moss); }
 @media (max-width: 960px) { .ft-top { grid-template-columns: 1fr 1fr; } .ft-top > :first-child { grid-column: 1 / -1; } }
-@media (max-width: 520px) { .ft-top { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .ft-top { grid-template-columns: minmax(0, 1fr); } }
 
 /* ==========================================================================
    Page heads (inner pages)
@@ -398,7 +399,7 @@ em { font-style: italic; font-weight: 400; }
 .thead .crumbs { margin-bottom: 20px; }
 .thead .display { margin-block: 10px 16px; }
 .thead .actions { margin-top: 28px; }
-@media (max-width: 900px) { .thead { grid-template-columns: 1fr; } .thead .framed { max-width: 420px; } }
+@media (max-width: 900px) { .thead { grid-template-columns: minmax(0, 1fr); } .thead .framed { max-width: 420px; } }
 .thead--solo { grid-template-columns: minmax(0, 1fr); }
 
 /* Product page: info on the same grid as the header, then the other new products */
@@ -427,7 +428,7 @@ em { font-style: italic; font-weight: 400; }
 .panel-extra--first { margin-top: 0; padding-top: 0; border-top: 0; }
 .panel h2.label { font-size: var(--fs-small); margin-bottom: 0; }
 .panel-extra ul { display: grid; gap: 4px; margin-top: 10px; font-size: var(--fs-small); color: var(--moss); }
-@media (max-width: 900px) { .thero, .tbody { grid-template-columns: 1fr; } .panel { position: static; } }
+@media (max-width: 900px) { .thero, .tbody { grid-template-columns: minmax(0, 1fr); } .panel { position: static; } }
 
 /* Price rows: grouped, one hairline per row, no double borders */
 .prices { width: 100%; border-collapse: collapse; }
@@ -711,4 +712,12 @@ body.admin-bar .menu { top: var(--wp-admin--admin-bar--height, 0px); }
 @media (max-width: 600px) {
   body.admin-bar .hd { top: calc(var(--header-h) - var(--header-top)); }
   body.admin-bar .menu { top: 0; }
+}
+
+/* Heel smalle schermen (320px, of 400% zoom): niets steekt buiten de pagina (WCAG 1.4.10). */
+@media (max-width: 380px) {
+  main { overflow-x: clip; }
+  .sec-head, .rate-head { flex-wrap: wrap; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .prices .dur { padding-inline: 8px; white-space: normal; }
 }
