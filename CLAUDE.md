@@ -28,7 +28,7 @@ Brevo.
   `ln -s ~/Sites/wz-skills ~/.claude/skills` (bestaat `~/.claude/skills` al, die eerst hernoemen).
 - SSH naar de live hosting met je eigen key (Combell-paneel > SSH keys). Daarna:
   `ssh instituutsoleilbe@ssh009.webhosting.be 'cd www && wp plugin list'`.
-- Brevo-key `soleil`: krijg je van Stijn. Nooit in git, Notion-comment of chat.
+- Brevo-key `soleil`: staat in Notion op de klantpagina, blok Credentials. Nooit in git, Notion-comment of chat.
 - De Brevo-key is beperkt tot Transactional email (Restricted, geen vervaldatum). Brevo zet een key wel uit na 90 dagen zonder gebruik: een site met weinig aanvragen kan zo stil vallen. Na de livegang een maandelijkse testmail plannen.
 - Brevo laat API-calls enkel toe van toegelaten IP's. Gemeten 21/12: de Combell-hostings verbinden vanaf 176.62.165.238 (Soleil) en .234 (Chello's), het bereik 176.62.165.0/24 staat al toegelaten. Call vanaf je eigen pc geblokkeerd? Dan staat je IP onder Brevo > Security > Authorized IPs > Unauthorized: laten toelaten door Stijn.
 
