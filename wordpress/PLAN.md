@@ -78,7 +78,7 @@ met een gele balk "Deze lijst vult zich vanzelf uit … Aanpassen doe je daar" +
 | `behandelingen-lijst` | `.tlist` per groep, "vanaf"-prijs of "meer info" | CPT + groep | behandelingen |
 | `tarieven-chips` / `tarieven` | ankerchips en `.rates`-kaarten (zonder Skin Discovery, delen als aparte tabel, make-up uit de services) | CPT | tarieven |
 | `contact-kaart` | adres, telefoon, e-mail, boekknop | instellingen | contact |
-| `contactformulier` | formulier + bedankt-melding, `data-mailto` | instellingen (e-mail) | contact |
+| `contactformulier` | Gravity Forms (`inc/formulier.php`, formuliernummer in optie `soleil_contact_form`); staat de plugin uit: eigen formulier met `data-mailto` | Forms > Contact | contact |
 | `journaal` | `.posts` met alle berichten (PostCard) | berichten | journaal |
 | `artikel` | crumbs, meta, titel, hoofdfoto, inhoud in `.prose`, knoppen onderaan | bericht | `single.html` |
 | `journaal-meer` | "Meer uit het journaal", 3 andere berichten | berichten | `single.html` |
