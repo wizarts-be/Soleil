@@ -544,6 +544,23 @@ ul.date-months ul { gap: 2px; margin-top: 0; }
 .has-error input, .has-error textarea { box-shadow: inset 0 0 0 2px #9a3b2c; }
 .has-error .err { display: block; }
 
+/* Contactformulier van Gravity Forms (inc/formulier.php), zelfde opmaak als .form */
+.soleil-form .gform_fields { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.soleil-form .gfield { grid-column: 1 / -1; display: grid; gap: 8px; align-content: start; }
+.soleil-form .gfield--width-half { grid-column: span 6; }
+@media (max-width: 560px) { .soleil-form .gfield--width-half { grid-column: 1 / -1; } }
+.soleil-form .gfield_label { font-size: var(--fs-small); font-weight: 500; }
+.soleil-form .gfield input, .soleil-form .gfield textarea { width: 100%; padding: 14px 16px; border: 0; border-radius: 0; background: var(--bone); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-body); }
+.soleil-form .gfield textarea { min-height: 150px; height: 150px; resize: vertical; }
+.soleil-form .gfield input:focus, .soleil-form .gfield textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--forest); }
+.soleil-form .gfield_error input, .soleil-form .gfield_error textarea { box-shadow: inset 0 0 0 2px #9a3b2c; }
+.soleil-form .validation_message, .form-fout { font-size: var(--fs-small); color: #9a3b2c; }
+.form-fout { margin-bottom: 16px; }
+.soleil-form .gform_footer { margin-top: 16px; }
+.soleil-form .btn { border: 0; cursor: pointer; }
+.soleil-form .gform_validation_container, .soleil-form .gform_hidden, .soleil-form .gfield_required, .soleil-form_wrapper .gform_heading, .gform_validation_errors ol { display: none; }
+@media (max-width: 860px) { .route:has(#bericht) { grid-template-columns: minmax(0, 1fr) !important; } } /* de kolommen staan inline in de pagina */
+
 .dock { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: none; }
 @media (max-width: 960px) { .dock { display: block; transform: translateY(140%); transition: transform 0.4s var(--ease); } .dock.is-on { transform: none; } }
 

@@ -623,9 +623,14 @@ function soleil_block_contact_card() {
 }
 
 /**
- * Het formulier opent het mailprogramma van de bezoeker (main.js), zoals nu. Er wordt niets op de server bewaard.
+ * Het formulier van Gravity Forms (inc/formulier.php). Staat die plugin uit, dan opent het eigen formulier het
+ * mailprogramma van de bezoeker (main.js).
  */
 function soleil_block_contact_form() {
+	$form_id = soleil_contact_form_id();
+	if ( $form_id ) {
+		return gravity_form( $form_id, false, false, false, null, true, 0, false );
+	}
 	$email = soleil_setting( 'email' );
 	return '<form class="form" data-form data-mailto="' . esc_attr( $email ) . '" novalidate>'
 		. '<div class="form-row">'

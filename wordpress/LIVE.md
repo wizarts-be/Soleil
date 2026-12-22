@@ -77,7 +77,7 @@ Werk van boven naar onder. Vink af in een kopie van dit bestand.
   WP_URL=https://instituutsoleil.be node wordpress/bin/check-html.mjs --all --chrome --build
   ```
   Verwacht: alle pagina's gelijk.
-- [ ] Een paar pagina's op een gsm bekijken: home, een behandeling, tarieven, contact (formulier versturen opent het mailprogramma).
+- [ ] Een paar pagina's op een gsm bekijken: home, een behandeling, tarieven, contact (formulier versturen toont "Bedankt voor je bericht", de melding komt aan op info@).
 - [ ] Is er een pagina-cache: na middernacht `/nieuw/` bekijken, de voorbije data van gisteren zijn weg.
 
 ## 5. Account van Saskia
